@@ -165,7 +165,11 @@ export default function AboutExtendedSections() {
         subsections={[
           { title: "Objectives of Alumni Association", bullets: a.alumni.objectives },
           { title: "Alumni Activities", bullets: a.alumni.activities },
-          { title: "Alumni Achievements", bullets: a.alumni.achievements },
+          {
+            title: "Alumni Achievements",
+            intro: a.alumni.achievementsIntro,
+            bullets: a.alumni.achievements,
+          },
         ]}
         footerNote={a.alumni.footer}
         bg="bg-white"

@@ -318,8 +318,12 @@ export const ABOUT = {
       "The institution promotes professionalism, accountability, teamwork, ethical practice, and lifelong learning among students, faculty members, and healthcare professionals.",
   },
   alumni: {
-    intro:
+    intro: [
       "The Alumni Association of ASRAM College of Nursing promotes lifelong professional networking, institutional engagement, academic collaboration, and professional support among alumni, faculty members, and students.",
+      "The association encourages alumni participation in academic, professional, social, and institutional development activities.",
+    ],
+    achievementsIntro:
+      "The institution proudly recognizes alumni serving in:",
     objectives: [
       "To strengthen alumni–institution relationships",
       "To support academic and professional development activities",
