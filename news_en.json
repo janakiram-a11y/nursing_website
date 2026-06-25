@@ -1,0 +1,80 @@
+{
+    "newsPage": {
+        "hero": {
+            "title": "ASRAM News",
+            "description": "Stay updated with the latest achievements, research highlights, events, milestones, and ongoing institutional developments."
+        },
+        "featured": {
+            "title": "Featured Story",
+            "achievement": "Achievement",
+            "allColleges": "All Colleges",
+            "readFull": "Read Full Story",
+            "readTime": "5 min read"
+        },
+        "latest": {
+            "title": "Latest News",
+            "searchPlaceholder": "Search news...",
+            "filters": "Filters",
+            "selectCollege": "Select College",
+            "selectCategory": "Select Category",
+            "readMore": "Read More",
+            "noResults": "No news articles found matching your criteria.",
+            "reset": "Reset Filters"
+        },
+        "articles": {
+            "nursingConference": {
+                "title": "School of Nursing Hosts International Conference on Patient Care Excellence",
+                "desc": "Over 500 delegates from 15 countries participated in the three-day conference featuring renowned speakers and hands-on workshops on advanced nursing practices."
+            },
+            "neetSuccess": {
+                "title": "Medical College Students Secure Top Ranks in NEET PG Examinations",
+                "desc": "15 students from ASRAM School of Medicine achieved All India ranks within top 100, showcasing exceptional academic performance and dedicated preparation."
+            },
+            "simulationLab": {
+                "title": "New State-of-the-Art Simulation Lab Inaugurated at Paramedical College",
+                "desc": "The advanced simulation laboratory equipped with latest medical technology will provide hands-on training for paramedical students in emergency care and diagnostic procedures."
+            },
+            "lancetResearch": {
+                "title": "ASRAM Nursing Faculty Publishes Groundbreaking Research in Lancet",
+                "desc": "Dr. Meera Krishnan's research on nurse-led community health interventions featured in prestigious medical journal, highlighting innovative approaches to rural healthcare."
+            },
+            "placementRecord": {
+                "title": "100% Placement Record for Medical Lab Technology Batch 2024",
+                "desc": "All graduating students of MLT program secured positions in leading hospitals and diagnostic centers across India and abroad."
+            },
+            "mbbsAdmissions": {
+                "title": "Admissions Open for MBBS Program 2025-26 Academic Year",
+                "desc": "ASRAM announces 150 MBBS seats for upcoming academic year. Application process begins December 1st."
+            },
+            "naacStory": {
+                "title": "ASRAM Achieves NAAC A+ Accreditation for Academic Excellence",
+                "desc": "The National Assessment and Accreditation Council (NAAC) has awarded ASRAM the prestigious A+ grade, recognizing our commitment to quality education.",
+                "detail": {
+                    "intro": "ASRAM Medical College has achieved a significant milestone by securing the prestigious NAAC A+ accreditation, recognizing its commitment to excellence in medical education and research. This achievement places ASRAM among the top medical institutions in the country.",
+                    "section1Title": "A Testament to Quality Education",
+                    "section1Para1": "The National Assessment and Accreditation Council (NAAC) conducted a comprehensive evaluation of our institution over a period of six months. The assessment covered various parameters including curriculum design, faculty qualifications, research output, infrastructure facilities, student support services, and governance practices.",
+                    "quote": "This achievement is not just a recognition of our past efforts, but a commitment to continuously improve and set new benchmarks in medical education.",
+                    "section2Title": "Key Areas of Excellence",
+                    "section2Para": "The NAAC assessment team particularly commended ASRAM Medical College for its innovative teaching methodologies, state-of-the-art simulation labs, robust research programs, and strong clinical training partnerships with leading hospitals.",
+                    "section3Title": "Impact on Future Medical Education",
+                    "section3Para": "This accreditation will significantly enhance ASRAM Medical College's reputation and attract top faculty and students. It opens doors for international collaborations and exchange programs with renowned medical institutions worldwide."
+                }
+            }
+        },
+        "colleges": {
+            "all": "All Colleges",
+            "medical": "School of Medicine",
+            "nursing": "School of Nursing",
+            "paramedical": "College of Paramedical Sciences"
+        },
+        "categories": {
+            "all": "All Categories",
+            "achievements": "Achievements",
+            "events": "Events",
+            "admissions": "Admissions",
+            "research": "Research",
+            "placements": "Placements",
+            "announcements": "Announcements"
+        }
+    }
+}

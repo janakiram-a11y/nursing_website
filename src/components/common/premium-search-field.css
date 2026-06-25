@@ -1,0 +1,314 @@
+/* Premium, shared search field for listing pages
+ * ----------------------------------------------------------
+ * Palette: ASRAM primary blue #223f7f (and darker #1a3163)
+ * Layout: 56px tall bar with inset icon badge on the left,
+ *         input in the middle, clear/kbd slot on the right,
+ *         plus an optional result pill meta row below.
+ * The animated conic-gradient border sits on a ::before and
+ * only becomes fully visible on focus-within.
+ * ---------------------------------------------------------- */
+
+.premium-search-wrapper {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-family: "Montserrat", "Inter", sans-serif;
+}
+
+.premium-search-field {
+    --psf-primary: #223f7f;
+    --psf-primary-dark: #1a3163;
+    --psf-surface-1: rgba(255, 255, 255, 0.92);
+    --psf-surface-2: rgba(238, 242, 247, 0.85);
+    --psf-ring-idle: rgba(34, 63, 127, 0.16);
+    --psf-ring-focus: rgba(34, 63, 127, 0.55);
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 56px;
+    padding: 6px 8px 6px 8px;
+    border-radius: 16px;
+    background:
+        linear-gradient(135deg, rgba(34, 63, 127, 0.05) 0%, rgba(255, 255, 255, 0.96) 45%, rgba(238, 242, 247, 0.9) 100%);
+    box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.04),
+        0 10px 30px rgba(34, 63, 127, 0.08);
+    border: 1.5px solid var(--psf-ring-idle);
+    isolation: isolate;
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+/* Animated conic gradient ring — visible on focus-within */
+.premium-search-field::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 18px;
+    padding: 2px;
+    background: conic-gradient(
+        from var(--psf-angle, 0deg),
+        rgba(34, 63, 127, 0.85),
+        rgba(94, 138, 233, 0.9),
+        rgba(146, 180, 255, 0.6),
+        rgba(34, 63, 127, 0.85)
+    );
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.premium-search-field:focus-within {
+    border-color: var(--psf-ring-focus);
+    box-shadow:
+        0 0 0 4px rgba(34, 63, 127, 0.12),
+        0 14px 36px rgba(34, 63, 127, 0.14);
+    transform: translateY(-1px);
+}
+
+.premium-search-field:focus-within::before {
+    opacity: 1;
+    animation: psfBorderSpin 4s linear infinite;
+}
+
+@property --psf-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes psfBorderSpin {
+    to { --psf-angle: 360deg; }
+}
+
+/* Icon badge */
+.premium-search-icon-slot {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    background:
+        radial-gradient(120% 120% at 20% 10%, #3b64c4 0%, var(--psf-primary) 55%, var(--psf-primary-dark) 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 6px 14px rgba(34, 63, 127, 0.25);
+    animation: psfIconBreathe 3.2s ease-in-out infinite;
+}
+
+.premium-search-icon-slot svg {
+    display: block;
+    transition: transform 0.25s ease;
+}
+
+.premium-search-field:focus-within .premium-search-icon-slot {
+    animation-play-state: paused;
+}
+
+.premium-search-field:focus-within .premium-search-icon-slot svg {
+    transform: scale(1.08);
+}
+
+@keyframes psfIconBreathe {
+    0%, 100% {
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.18),
+            0 6px 14px rgba(34, 63, 127, 0.25),
+            0 0 0 0 rgba(34, 63, 127, 0.0);
+    }
+    50% {
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.18),
+            0 8px 18px rgba(34, 63, 127, 0.32),
+            0 0 0 6px rgba(34, 63, 127, 0.05);
+    }
+}
+
+/* Input */
+.premium-search-input {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 6px;
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 500;
+    color: #0f172a;
+    letter-spacing: 0.1px;
+}
+
+.premium-search-input::placeholder {
+    color: rgba(34, 63, 127, 0.5);
+    font-weight: 400;
+}
+
+/* Hide the browser's native clear icon for type="search" — we render our own. */
+.premium-search-input::-webkit-search-cancel-button,
+.premium-search-input::-webkit-search-decoration,
+.premium-search-input::-webkit-search-results-button,
+.premium-search-input::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+}
+
+.premium-search-input::-ms-clear,
+.premium-search-input::-ms-reveal {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+/* Clear (×) button */
+.premium-search-clear {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    margin-right: 6px;
+    border: none;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    background: linear-gradient(180deg, #2a4b8f 0%, var(--psf-primary-dark) 100%);
+    box-shadow: 0 3px 8px rgba(34, 63, 127, 0.3);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    animation: psfClearPop 0.25s ease-out;
+}
+
+.premium-search-clear:hover {
+    background: linear-gradient(180deg, var(--psf-primary) 0%, #122449 100%);
+    box-shadow: 0 4px 12px rgba(34, 63, 127, 0.42);
+    transform: scale(1.06);
+}
+
+.premium-search-clear:active {
+    transform: scale(0.94);
+}
+
+@keyframes psfClearPop {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Result meta row */
+.premium-search-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13.5px;
+    color: rgba(15, 23, 42, 0.72);
+}
+
+.premium-search-meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(34, 63, 127, 0.08) 0%, rgba(34, 63, 127, 0.02) 100%);
+    border: 1px solid rgba(34, 63, 127, 0.14);
+    color: #223f7f;
+    font-weight: 500;
+}
+
+.premium-search-meta-pill strong {
+    font-weight: 700;
+    color: #1a3163;
+}
+
+.premium-search-meta-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+    animation: psfDotPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes psfDotPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.25); opacity: 0.85; }
+}
+
+.premium-search-meta-query em {
+    font-style: normal;
+    font-weight: 600;
+    color: #1a3163;
+}
+
+/* Mobile adjustments */
+@media (max-width: 639px) {
+    .premium-search-field {
+        min-height: 50px;
+        border-radius: 14px;
+        padding: 5px 6px;
+        gap: 10px;
+    }
+
+    .premium-search-icon-slot {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+    }
+
+    .premium-search-icon-slot svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .premium-search-input {
+        height: 40px;
+        font-size: 14px;
+    }
+
+    .premium-search-kbd {
+        display: none;
+    }
+
+    .premium-search-meta {
+        font-size: 12.5px;
+    }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .premium-search-icon-slot,
+    .premium-search-meta-dot,
+    .premium-search-field:focus-within::before,
+    .premium-search-clear {
+        animation: none !important;
+    }
+    .premium-search-field:focus-within {
+        transform: none;
+    }
+}

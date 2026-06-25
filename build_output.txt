@@ -1,0 +1,38 @@
+﻿
+> asramwebsite@0.0.0 build
+> vite build
+
+vite v7.3.1 building client environment for production...
+transforming...
+Γ£ô 175 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                              1.24 kB Γöé gzip:  0.62 kB
+dist/assets/CollegeDepartmentsPage-BeDwp9NO.css              5.18 kB Γöé gzip:  1.68 kB
+dist/assets/index-Ds-eaaEs.css                             107.75 kB Γöé gzip: 18.07 kB
+dist/assets/react-redux-CfPYnWsV.js                          0.03 kB Γöé gzip:  0.05 kB
+dist/assets/MotionSection-E4-Ro5uT.js                        0.13 kB Γöé gzip:  0.13 kB
+dist/assets/AnimatedStatValue-Dcy5tMs_.js                    0.18 kB Γöé gzip:  0.16 kB
+dist/assets/TypedText-BbuTatb9.js                            0.19 kB Γöé gzip:  0.17 kB
+dist/assets/IconArrowRight-BszvrMaX.js                       0.54 kB Γöé gzip:  0.34 kB
+dist/assets/NablCertificationPage-BQBRmr2v.js                0.57 kB Γöé gzip:  0.39 kB
+dist/assets/AccreditedStaticCertificationPage-8F4yL79T.js    1.31 kB Γöé gzip:  0.73 kB
+dist/assets/button-DOsDvNqK.js                               1.48 kB Γöé gzip:  0.77 kB
+dist/assets/CustomDropdown-BmXP4sTP.js                       2.46 kB Γöé gzip:  1.29 kB
+dist/assets/IsoCertificationPage-Di6Vt6QA.js                 2.60 kB Γöé gzip:  1.21 kB
+dist/assets/newsData-8kzPf4ap.js                             2.71 kB Γöé gzip:  1.17 kB
+dist/assets/NaacCorner-BP3v0vrI.js                           3.44 kB Γöé gzip:  1.61 kB
+dist/assets/IconPublicHealth-CiCR95f0.js                     5.47 kB Γöé gzip:  1.96 kB
+dist/assets/contentApi-76Vzu-5r.js                          14.75 kB Γöé gzip:  4.67 kB
+dist/assets/NewsArticlePage-CxaAt-RE.js                     15.40 kB Γöé gzip:  4.32 kB
+dist/assets/FacultyMainPage-DeJw4z6J.js                     18.16 kB Γöé gzip:  5.62 kB
+dist/assets/FacultyProfilePage-Dade13gT.js                  21.83 kB Γöé gzip:  5.69 kB
+dist/assets/NewsPage-yGYRxDjF.js                            23.11 kB Γöé gzip:  6.50 kB
+dist/assets/CollegeDepartmentsPage-D6Oj87XA.js              23.23 kB Γöé gzip:  7.50 kB
+dist/assets/AcademicsPage-Cwmfj0xh.js                       35.67 kB Γöé gzip:  9.62 kB
+dist/assets/GenericDepartmentPage-C5fwAZVx.js               36.88 kB Γöé gzip: 10.22 kB
+dist/assets/vendor-B5iaJPuM.js                              46.99 kB Γöé gzip: 16.66 kB
+dist/assets/ResearchPage-DJHkAr2b.js                        63.13 kB Γöé gzip: 14.93 kB
+dist/assets/NursingPage-BZ8sJMJf.js                         66.64 kB Γöé gzip: 18.37 kB
+dist/assets/index-azMlE8mZ.js                              230.50 kB Γöé gzip: 70.18 kB
+Γ£ô built in 8.25s

@@ -1,0 +1,1307 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* GLOBAL FONT VARIABLES */
+:root {
+  --asram-font: "Montserrat", sans-serif;
+  /* or whatever T.font.family points to */
+  --asram-text-color: #191919;
+}
+
+/* GLOBAL TYPOGRAPHY CLASS */
+.asram-font {
+  font-family: var(--asram-font), sans-serif;
+  color: var(--asram-text-color, #191919);
+}
+
+/* Uniform justified body copy in content sections (not inside cards) */
+@layer components {
+  .theme-aware-section p:not([class*="text-center"]):not([class*="text-left"]),
+  .theme-aware-section li:not([class*="text-center"]):not([class*="text-left"]) {
+    text-align: justify;
+    hyphens: auto;
+    text-wrap: pretty;
+  }
+
+  .theme-aware-section .content-card p,
+  .theme-aware-section .content-card li,
+  .theme-aware-section .content-card span {
+    text-align: left !important;
+    hyphens: manual;
+    text-wrap: wrap;
+  }
+}
+
+
+@keyframes logoBreath {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.06);
+    opacity: 0.85;
+  }
+}
+
+@keyframes pingSlow {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.35;
+  }
+
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+.animate-logoBreath {
+  animation: logoBreath 2.2s ease-in-out infinite;
+}
+
+.animate-pingSlow {
+  animation: pingSlow 2.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 
+  CUSTOM SCROLLBAR (Webkit) 
+  IMPORTANT: Do not use 'scrollbar-color' or 'scrollbar-width' globally 
+  as they will disable these webkit styles in modern Chrome.
+*/
+
+::-webkit-scrollbar {
+  width: 19.3px !important;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1 !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #223F7F !important;
+  border-radius: 20px !important;
+  border: 5px solid #f1f1f1 !important;
+  background-clip: padding-box !important;
+}
+
+/* Force minimum height for the vertical thumb */
+::-webkit-scrollbar-thumb:vertical {
+  min-height: 150px !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #1a3163 !important;
+}
+
+/* Ensure body doesn't override with standard props */
+html,
+body {
+  scrollbar-width: auto !important;
+}
+
+/* UTILITIES */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none !important;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+/* PREMIUM DESIGN TOKENS */
+.glass-morphism {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glass-morphism-dark {
+  background: rgba(34, 63, 127, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.vibrant-mesh {
+  background-color: #f8faff;
+  background-image:
+    radial-gradient(at 0% 0%, hsla(222, 60%, 94%, 1) 0, transparent 50%),
+    radial-gradient(at 50% 0%, hsla(180, 100%, 98%, 1) 0, transparent 50%),
+    radial-gradient(at 100% 0%, hsla(222, 60%, 94%, 1) 0, transparent 50%);
+}
+
+.premium-shadow {
+  box-shadow: 0 10px 40px -10px rgba(34, 63, 127, 0.12);
+}
+
+.premium-shadow-hover {
+  transition: all 0.4s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.premium-shadow-hover:hover {
+  box-shadow: 0 20px 60px -15px rgba(34, 63, 127, 0.2);
+  transform: translateY(-5px);
+}
+
+/* Global accessible font scaling */
+html {
+  font-size: calc(100% * var(--global-font-scale, 1));
+}
+
+/* ========== DARK THEME: black background, white font ========== */
+[data-theme="dark"] {
+  color-scheme: dark;
+  /* Icon containers: visible background; icons: lighter blue for contrast on dark */
+  --dark-icon-bg: rgba(34, 63, 127, 0.28);
+  --dark-icon-color: #7eb3ff;
+}
+[data-theme="dark"],
+[data-theme="dark"] body {
+  background-color: #1a1a1a !important;
+  color: #fff !important;
+}
+[data-theme="dark"] main,
+[data-theme="dark"] #root {
+  background-color: #1a1a1a !important;
+  color: #fff !important;
+}
+[data-theme="dark"] .asram-font,
+[data-theme="dark"] p,
+[data-theme="dark"] span,
+[data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3,
+[data-theme="dark"] h4, [data-theme="dark"] h5, [data-theme="dark"] h6,
+[data-theme="dark"] a,
+[data-theme="dark"] li,
+[data-theme="dark"] label,
+[data-theme="dark"] td, [data-theme="dark"] th {
+  color: #fff !important;
+}
+[data-theme="dark"] a:hover {
+  color: #e0e0e0 !important;
+}
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  background-color: #1a1a1a !important;
+  color: #fff !important;
+  border-color: #333 !important;
+}
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: #888 !important;
+}
+[data-theme="dark"] header {
+  background-color: #111 !important;
+  border-bottom-color: #222 !important;
+}
+[data-theme="dark"] footer {
+  background-color: #111 !important;
+  border-top-color: #222 !important;
+}
+
+/* Forget-password: secure system info box */
+[data-theme="dark"] .auth-page-secure-box {
+  background-color: #1a1a1a !important;
+  border-color: #333 !important;
+}
+[data-theme="dark"] .auth-page-secure-box p {
+  color: #b8b8b8 !important;
+}
+
+/* Main ASRAM footer & Cancer Care footer: full dark theme */
+[data-theme="dark"] .asram-footer [class*="c5cfdf"],
+[data-theme="dark"] .asram-footer [class*="C5CFDF"],
+[data-theme="dark"] .asram-footer-contact,
+[data-theme="dark"] .cancercare-footer-contact {
+  background-color: #111 !important;
+  border-color: #333 !important;
+}
+[data-theme="dark"] .cancercare-footer,
+[data-theme="dark"] .cancercare-footer-copyright {
+  background-color: #111 !important;
+  border-color: #333 !important;
+}
+[data-theme="dark"] .cancercare-footer-contact span,
+[data-theme="dark"] .cancercare-footer-contact img {
+  opacity: 1;
+}
+[data-theme="dark"] .cancercare-footer-contact,
+[data-theme="dark"] .cancercare-footer-contact span {
+  color: #e0e0e0 !important;
+}
+[data-theme="dark"] .asram-footer h2,
+[data-theme="dark"] .asram-footer h3,
+[data-theme="dark"] .asram-footer p,
+[data-theme="dark"] .asram-footer a,
+[data-theme="dark"] .asram-footer span,
+[data-theme="dark"] .cancercare-footer h3,
+[data-theme="dark"] .cancercare-footer p,
+[data-theme="dark"] .cancercare-footer a,
+[data-theme="dark"] .cancercare-footer-copyright p,
+[data-theme="dark"] .cancercare-footer-copyright span {
+  color: #e0e0e0 !important;
+}
+[data-theme="dark"] .asram-footer a:hover,
+[data-theme="dark"] .cancercare-footer a:hover {
+  color: #7eb3ff !important;
+}
+[data-theme="dark"] .cancercare-footer-copyright span:hover {
+  color: #7eb3ff !important;
+}
+[data-theme="dark"] .asram-footer .bg-white\/80,
+[data-theme="dark"] .asram-footer [class*="bg-white"] {
+  background-color: #252525 !important;
+  border-color: #444 !important;
+}
+[data-theme="dark"] .asram-footer .border-\[rgba\(25\,25\,25\,0\.05\)\] {
+  border-color: #333 !important;
+}
+
+/* About Hospital (Broad Specialty) section: dark theme */
+[data-theme="dark"] .about-hospital-section {
+  background-color: #111 !important;
+}
+[data-theme="dark"] .about-hospital-section .about-hospital-title,
+[data-theme="dark"] .about-hospital-section h2 {
+  color: #e0e0e0 !important;
+}
+[data-theme="dark"] .about-hospital-section p {
+  color: #b8b8b8 !important;
+}
+[data-theme="dark"] .about-hospital-stat-card {
+  background-color: #252525 !important;
+  border: 1px solid #333;
+}
+[data-theme="dark"] .about-hospital-stat-card h3,
+[data-theme="dark"] .about-hospital-stat-card p {
+  color: #e0e0e0 !important;
+}
+
+[data-theme="dark"] .bg-white {
+  background-color: #111 !important;
+}
+[data-theme="dark"] .text-gray-900,
+[data-theme="dark"] .text-gray-800,
+[data-theme="dark"] .text-black,
+[data-theme="dark"] .text-\[\#191919\] {
+  color: #fff !important;
+}
+/* Cards and sections: dark background, white text */
+[data-theme="dark"] [class*="rounded"][class*="border"].flex,
+[data-theme="dark"] [class*="shadow"][class*="rounded"],
+[data-theme="dark"] .healthcare-service-card,
+[data-theme="dark"] .asram-section-card,
+[data-theme="dark"] .theme-aware-card,
+[data-theme="dark"] [class*="shadow-sm"][class*="rounded"],
+[data-theme="dark"] .bg-\[\#EEF2F7\],
+[data-theme="dark"] .bg-\[\#F9FAFB\],
+[data-theme="dark"] .bg-gray-50,
+[data-theme="dark"] .bg-gray-100 {
+  background-color: #111 !important;
+  border-color: #333 !important;
+  color: #fff !important;
+}
+
+/* Video play button: keep light border and ring in dark theme (no black border) */
+[data-theme="dark"] .video-play-button {
+  background-color: rgba(34, 63, 127, 0.7) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 40px rgba(34, 63, 127, 0.5) !important;
+}
+[data-theme="dark"] .video-play-button:hover {
+  background-color: rgba(34, 63, 127, 0.9) !important;
+  border-color: rgba(255, 255, 255, 0.7) !important;
+  box-shadow: 0 12px 48px rgba(34, 63, 127, 0.6) !important;
+}
+
+[data-theme="dark"] .healthcare-service-card *,
+[data-theme="dark"] .healthcare-service-card h6,
+[data-theme="dark"] .healthcare-service-card p,
+[data-theme="dark"] .healthcare-service-card span,
+[data-theme="dark"] .healthcare-service-card a {
+  color: #fff !important;
+}
+[data-theme="dark"] .healthcare-service-card a[href] {
+  background-color: #2d4a9e !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #fff !important;
+}
+[data-theme="dark"] .healthcare-service-card a[href]:hover {
+  background-color: #3b5bb5 !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: #fff !important;
+}
+[data-theme="dark"] .healthcare-service-card svg {
+  stroke: var(--dark-icon-color) !important;
+  fill: var(--dark-icon-color) !important;
+}
+
+/* 24/7 Emergency Services badge: dark theme – readable text and icon */
+[data-theme="dark"] .emergency-services-badge {
+  background-color: #5c1620 !important;
+  border: 1px solid rgba(225, 29, 72, 0.4);
+}
+[data-theme="dark"] .emergency-services-badge-text {
+  color: #fff !important;
+}
+[data-theme="dark"] .emergency-services-badge svg,
+[data-theme="dark"] .emergency-services-badge path {
+  stroke: #f8a0a0 !important;
+}
+
+/* ========== Dark theme: same icon container + icon color in every section ========== */
+[data-theme="dark"] [class*="rounded"][class*="flex"][class*="shrink-0"][class*="justify-center"]:not(.font-size-zoom-trigger):not(.icon-wrap-light-in-dark),
+[data-theme="dark"] [class*="rounded"][class*="flex"][class*="items-center"][class*="justify-center"]:not(.font-size-zoom-trigger):not(.icon-wrap-light-in-dark) {
+  background-color: var(--dark-icon-bg) !important;
+  color: var(--dark-icon-color) !important;
+  border: 1px solid rgba(126, 179, 255, 0.25) !important;
+}
+[data-theme="dark"] [class*="bg-[rgba(34,63,127"]:not(.icon-wrap-light-in-dark),
+[data-theme="dark"] [class*="bg-[#EEF2F7]"]:not(.icon-wrap-light-in-dark),
+[data-theme="dark"] [class*="bg-[#223F7F1A]"]:not(.icon-wrap-light-in-dark),
+[data-theme="dark"] [class*="bg-[#223F7F/10]"]:not(.icon-wrap-light-in-dark),
+[data-theme="dark"] .theme-icon-wrap:not(.icon-wrap-light-in-dark),
+[data-theme="dark"] .institution-card-icon:not(.icon-wrap-light-in-dark) {
+  background-color: var(--dark-icon-bg) !important;
+  color: var(--dark-icon-color) !important;
+  border: 1px solid rgba(126, 179, 255, 0.25) !important;
+}
+/* Clinical Exposure & Hospital Access: same icon container as design */
+[data-theme="dark"] .clinical-exposure-icon-box:not(.icon-wrap-light-in-dark) {
+  background-color: var(--dark-icon-bg) !important;
+  color: var(--dark-icon-color) !important;
+  border: 1px solid rgba(126, 179, 255, 0.25) !important;
+}
+[data-theme="dark"] .clinical-exposure-icon-box:not(.icon-wrap-light-in-dark) svg {
+  stroke: var(--dark-icon-color) !important;
+  fill: var(--dark-icon-color) !important;
+}
+
+/* Sections that keep light-theme icon colors in dark mode */
+[data-theme="dark"] .icon-wrap-light-in-dark {
+  background-color: rgba(34, 63, 127, 0.1) !important;
+  color: #223F7F !important;
+  border: none !important;
+}
+[data-theme="dark"] .icon-wrap-light-in-dark svg,
+[data-theme="dark"] .icon-wrap-light-in-dark path {
+  stroke: #223F7F !important;
+  fill: #223F7F !important;
+  color: #223F7F !important;
+}
+
+/* Why Choose ASRAM section: same icon colors as light theme in dark theme */
+[data-theme="dark"] .why-choose-asram-icon-wrap {
+  background-color: rgba(34, 63, 127, 0.1) !important;
+  color: #223F7F !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+[data-theme="dark"] .why-choose-asram-icon-wrap svg,
+[data-theme="dark"] .why-choose-asram-icon-wrap path {
+  stroke: #223F7F !important;
+  fill: none !important;
+  color: #223F7F !important;
+}
+
+[data-theme="dark"] [class*="rounded"]:not(.icon-wrap-light-in-dark):not(.font-size-zoom-trigger)[class*="flex"][class*="shrink-0"] svg,
+[data-theme="dark"] [class*="rounded"]:not(.icon-wrap-light-in-dark):not(.font-size-zoom-trigger)[class*="flex"][class*="items-center"] > svg,
+[data-theme="dark"] .theme-icon-wrap:not(.font-size-zoom-trigger) svg,
+[data-theme="dark"] .asram-section-card [class*="rounded"]:not(.icon-wrap-light-in-dark) svg,
+[data-theme="dark"] .theme-aware-card [class*="rounded"]:not(.icon-wrap-light-in-dark) svg {
+  stroke: var(--dark-icon-color) !important;
+  fill: var(--dark-icon-color) !important;
+}
+/* Why Choose ASRAM: same icon colors as light theme (override above) */
+[data-theme="dark"] .asram-content-wrapper .why-choose-asram-section .why-choose-asram-icon-wrap svg,
+[data-theme="dark"] .asram-content-wrapper .why-choose-asram-section .why-choose-asram-icon-wrap path {
+  stroke: #223F7F !important;
+  fill: none !important;
+  color: #223F7F !important;
+}
+/* icon-wrap-light-in-dark: keep light-theme icon color (override global svg rule) */
+[data-theme="dark"] .icon-wrap-light-in-dark svg,
+[data-theme="dark"] .icon-wrap-light-in-dark path {
+  stroke: #223F7F !important;
+  fill: #223F7F !important;
+  color: #223F7F !important;
+}
+[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: #222 !important;
+}
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #666 !important;
+  border-color: #222 !important;
+}
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: #888 !important;
+}
+
+/* Profile trigger in header: keep visible in dark theme (icon + background) */
+[data-theme="dark"] .profile-trigger-btn {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+[data-theme="dark"] .profile-trigger-btn svg,
+[data-theme="dark"] .profile-trigger-btn path {
+  stroke: #fff !important;
+  fill: #fff !important;
+}
+
+/* Clinical Exposure stats bar: dark background in dark theme */
+[data-theme="dark"] .clinical-exposure-stats-bar {
+  background-color: #111 !important;
+  border-color: #333 !important;
+  color: #fff !important;
+}
+[data-theme="dark"] .clinical-exposure-stats-bar p,
+[data-theme="dark"] .clinical-exposure-stats-bar .font-montserrat {
+  color: #fff !important;
+}
+
+/* Mega menu (Academics, etc.): dark background and readable text */
+[data-theme="dark"] .asram-mega-menu {
+  background-color: #111 !important;
+  border-color: #333 !important;
+}
+[data-theme="dark"] .asram-mega-menu-right-overlay {
+  background-color: #111 !important;
+}
+[data-theme="dark"] .asram-mega-menu-left {
+  background-color: #111 !important;
+}
+[data-theme="dark"] .asram-mega-menu p,
+[data-theme="dark"] .asram-mega-menu h3,
+[data-theme="dark"] .asram-mega-menu a,
+[data-theme="dark"] .asram-mega-menu li {
+  color: #fff !important;
+}
+[data-theme="dark"] .asram-mega-menu a:hover {
+  color: #e0e0e0 !important;
+}
+[data-theme="dark"] .asram-mega-menu .absolute.left-\[50\%\] {
+  background-color: #333 !important;
+}
+
+/* Main header nav: no blue dot under every item; underline only on hover (not when active) */
+[data-theme="dark"] header .asram-main-nav-link .asram-nav-underline {
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  height: 0 !important;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: scaleX(0);
+  transform-origin: left;
+  border: none !important;
+  box-shadow: none !important;
+}
+[data-theme="dark"] header .asram-main-nav-link:not(.asram-nav-item--active):not(:hover) span.relative {
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+[data-theme="dark"] header .asram-main-nav-link:hover .asram-nav-underline {
+  width: 75% !important;
+  max-width: none;
+  height: 2px !important;
+  opacity: 1;
+  visibility: visible;
+  transform: scaleX(1);
+}
+[data-theme="dark"] header .asram-main-nav-link {
+  color: #e0e0e0 !important;
+  text-decoration: none !important;
+}
+[data-theme="dark"] header .asram-main-nav-link.asram-nav-item--active,
+[data-theme="dark"] header .asram-main-nav-link.asram-nav-item--active span {
+  color: #fff !important;
+  font-weight: 500 !important;
+}
+[data-theme="dark"] header .asram-main-nav-link:hover,
+[data-theme="dark"] header .asram-main-nav-link:hover span {
+  color: #223F7F !important;
+}
+
+/* AcademicsHeader nav: same dot fix — no underline when inactive, show on active/hover */
+[data-theme="dark"] .academics-header-nav .academics-nav-link .academics-nav-underline {
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  height: 0 !important;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: scaleX(0);
+  transform-origin: left;
+  border: none !important;
+  box-shadow: none !important;
+}
+[data-theme="dark"] .academics-header-nav .academics-nav-link:not(.academics-nav-item--active):not(:hover) span.relative {
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+[data-theme="dark"] .academics-header-nav .academics-nav-link:hover .academics-nav-underline,
+[data-theme="dark"] .academics-header-nav .academics-nav-link.academics-nav-item--active .academics-nav-underline {
+  width: 75% !important;
+  max-width: none;
+  height: 2px !important;
+  opacity: 1;
+  visibility: visible;
+  transform: scaleX(1);
+}
+[data-theme="dark"] .academics-header-nav .academics-nav-link {
+  color: #e0e0e0 !important;
+  text-decoration: none !important;
+}
+[data-theme="dark"] .academics-header-nav .academics-nav-link.academics-nav-item--active,
+[data-theme="dark"] .academics-header-nav .academics-nav-link.academics-nav-item--active span {
+  color: #223F7F !important;
+  font-weight: 700 !important;
+}
+[data-theme="dark"] .academics-header-nav .academics-nav-link:hover,
+[data-theme="dark"] .academics-header-nav .academics-nav-link:hover span {
+  color: #223F7F !important;
+  font-weight: 700 !important;
+}
+
+/* CancerCareHeader nav: same dot fix — no underline when inactive, show on active/hover */
+[data-theme="dark"] .cancercare-header-nav .cancercare-nav-link .cancercare-nav-underline {
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  height: 0 !important;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: scaleX(0);
+  transform-origin: left;
+  border: none !important;
+  box-shadow: none !important;
+}
+[data-theme="dark"] .cancercare-header-nav .cancercare-nav-link:not(.cancercare-nav-item--active):not(:hover) span.relative {
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+[data-theme="dark"] .cancercare-header-nav .cancercare-nav-link:hover .cancercare-nav-underline,
+[data-theme="dark"] .cancercare-header-nav .cancercare-nav-link.cancercare-nav-item--active .cancercare-nav-underline {
+  width: 75% !important;
+  max-width: none;
+  height: 2px !important;
+  opacity: 1;
+  visibility: visible;
+  transform: scaleX(1);
+}
+[data-theme="dark"] .cancercare-header-nav .cancercare-nav-link {
+  color: #e0e0e0 !important;
+  text-decoration: none !important;
+}
+[data-theme="dark"] .cancercare-header-nav .cancercare-nav-link.cancercare-nav-item--active,
+[data-theme="dark"] .cancercare-header-nav .cancercare-nav-link.cancercare-nav-item--active span {
+  color: #fff !important;
+  font-weight: 500 !important;
+}
+[data-theme="dark"] .cancercare-header-nav .cancercare-nav-link:hover,
+[data-theme="dark"] .cancercare-header-nav .cancercare-nav-link:hover span {
+  color: #223F7F !important;
+}
+
+/* BroadHospitalHeader nav: same dot fix — no underline when inactive, show on active/hover */
+[data-theme="dark"] .broadhospital-header-nav .broadhospital-nav-link .broadhospital-nav-underline {
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  height: 0 !important;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: scaleX(0);
+  transform-origin: left;
+  border: none !important;
+  box-shadow: none !important;
+}
+[data-theme="dark"] .broadhospital-header-nav .broadhospital-nav-link:not(.broadhospital-nav-item--active):not(:hover) span.relative {
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+[data-theme="dark"] .broadhospital-header-nav .broadhospital-nav-link:hover .broadhospital-nav-underline,
+[data-theme="dark"] .broadhospital-header-nav .broadhospital-nav-link.broadhospital-nav-item--active .broadhospital-nav-underline {
+  width: 75% !important;
+  max-width: none;
+  height: 2px !important;
+  opacity: 1;
+  visibility: visible;
+  transform: scaleX(1);
+}
+[data-theme="dark"] .broadhospital-header-nav .broadhospital-nav-link {
+  color: #e0e0e0 !important;
+  text-decoration: none !important;
+}
+[data-theme="dark"] .broadhospital-header-nav .broadhospital-nav-link.broadhospital-nav-item--active,
+[data-theme="dark"] .broadhospital-header-nav .broadhospital-nav-link.broadhospital-nav-item--active span {
+  color: #fff !important;
+  font-weight: 500 !important;
+}
+[data-theme="dark"] .broadhospital-header-nav .broadhospital-nav-link:hover,
+[data-theme="dark"] .broadhospital-header-nav .broadhospital-nav-link:hover span {
+  color: #223F7F !important;
+}
+
+/* News pagination: icon container background + dark blue chevrons */
+[data-theme="dark"] .news-pagination .news-pagination-prev,
+[data-theme="dark"] .news-pagination .news-pagination-next {
+  background-color: var(--dark-icon-bg) !important;
+  border-color: #333 !important;
+  color: var(--dark-icon-color) !important;
+}
+[data-theme="dark"] .news-pagination .news-pagination-prev:hover,
+[data-theme="dark"] .news-pagination .news-pagination-next:hover {
+  background-color: rgba(34, 63, 127, 0.2) !important;
+}
+[data-theme="dark"] .news-pagination .news-pagination-prev img,
+[data-theme="dark"] .news-pagination .news-pagination-next img {
+  filter: brightness(0) saturate(100%) invert(27%) sepia(45%) saturate(1500%) hue-rotate(195deg);
+}
+[data-theme="dark"] .news-pagination button.bg-\[\#223F7F\] {
+  background-color: rgba(34, 63, 127, 0.5) !important;
+  color: #fff !important;
+}
+
+/* ========== Dark theme: no white backgrounds, readable text everywhere ========== */
+/* Force all white/off-white backgrounds to dark (black/dark grey) */
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] [class*="bg-[#fff\]"],
+[data-theme="dark"] [class*="bg-[#FFF\]"],
+[data-theme="dark"] [class*="bg-[#ffffff\]"],
+[data-theme="dark"] [class*="bg-[#FFFFFF\]"],
+[data-theme="dark"] section[class*="eef2f7"] {
+  background-color: #111 !important;
+  border-color: #333 !important;
+  color: #fff !important;
+}
+/* Inline white backgrounds → dark in dark theme */
+[data-theme="dark"] [style*="background-color: white"],
+[data-theme="dark"] [style*="background-color: #fff"],
+[data-theme="dark"] [style*="background-color:#fff"],
+[data-theme="dark"] [style*="background-color: #ffffff"],
+[data-theme="dark"] [style*="background-color:#ffffff"] {
+  background-color: #111 !important;
+}
+/* Inline light/white-like backgrounds (EEF2F7, F3F4F6, F9FAFB, etc.) → dark */
+[data-theme="dark"] [style*="EEF2F7"],
+[data-theme="dark"] [style*="eef2f7"],
+[data-theme="dark"] [style*="F3F4F6"],
+[data-theme="dark"] [style*="F9FAFB"],
+[data-theme="dark"] [style*="f9fafb"],
+[data-theme="dark"] [style*="D8DFEF"],
+[data-theme="dark"] [style*="e3e8f0"],
+[data-theme="dark"] [style*="F7F9FC"],
+[data-theme="dark"] [style*="f7f9fc"] {
+  background-color: #111 !important;
+  border-color: #333 !important;
+  color: #fff !important;
+}
+/* Inline backgrounds in rgb() form (React may serialize hex to rgb) */
+[data-theme="dark"] [style*="238, 242, 247"],
+[data-theme="dark"] [style*="249, 250, 251"],
+[data-theme="dark"] [style*="243, 244, 246"],
+[data-theme="dark"] [style*="255, 255, 255"],
+[data-theme="dark"] [style*="247, 249, 252"] {
+  background-color: #111 !important;
+  border-color: #333 !important;
+  color: #fff !important;
+}
+/* Light grey / white-like class-based backgrounds (tags, pills, cards) → dark */
+[data-theme="dark"] [class*="EEF2F7"],
+[data-theme="dark"] [class*="eef2f7"],
+[data-theme="dark"] [class*="F3F4F6"],
+[data-theme="dark"] [class*="D8DFEF"],
+[data-theme="dark"] [class*="e3e8f0"],
+[data-theme="dark"] [class*="c0cbe6"],
+[data-theme="dark"] [class*="f9fafb"],
+[data-theme="dark"] [class*="F9FAFB"] {
+  background-color: #111 !important;
+  border-color: #333 !important;
+  color: #fff !important;
+}
+/* PageSection with light bg (research, academic, etc.): force dark in dark theme */
+[data-theme="dark"] .theme-aware-section {
+  background-color: #111 !important;
+  border-color: #333 !important;
+  color: #fff !important;
+}
+[data-theme="dark"] .theme-aware-section * {
+  color: inherit;
+}
+[data-theme="dark"] .theme-aware-section h1,
+[data-theme="dark"] .theme-aware-section h2,
+[data-theme="dark"] .theme-aware-section h3,
+[data-theme="dark"] .theme-aware-section h4,
+[data-theme="dark"] .theme-aware-section p,
+[data-theme="dark"] .theme-aware-section span,
+[data-theme="dark"] .theme-aware-section a,
+[data-theme="dark"] .theme-aware-section li {
+  color: #fff !important;
+}
+
+/* Dark theme: alternating section backgrounds for visual separation (all sectioned pages) */
+[data-theme="dark"] .sectioned-page > section:nth-child(odd) {
+  background-color: #111 !important;
+}
+[data-theme="dark"] .sectioned-page > section:nth-child(even) {
+  background-color: #1a1a1a !important;
+}
+
+/* Sectioned pages that use divs as top-level blocks (e.g. Broad/Multi specialty hospital) */
+[data-theme="dark"] .sectioned-page > div:nth-child(odd) {
+  background-color: #111 !important;
+}
+[data-theme="dark"] .sectioned-page > div:nth-child(even) {
+  background-color: #1a1a1a !important;
+}
+
+/* Let alternating background show through when sectioned-page has div > section or div > div (hospital pages) */
+[data-theme="dark"] .sectioned-page > div > section,
+[data-theme="dark"] .sectioned-page > div > div:first-child {
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+/* About page: inner sections/content use transparent bg so alternating section background shows */
+[data-theme="dark"] .about-asram-page.sectioned-page > section > section,
+[data-theme="dark"] .about-asram-page.sectioned-page > section > div:first-child {
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+/* About page: differentiate Accreditation Standards (3rd) and ASRAM Society (5th) - both would be odd/#111 with an empty 4th section; force Accreditation to even background */
+[data-theme="dark"] .about-asram-page.sectioned-page > section#accreditation-standards {
+  background-color: #1a1a1a !important;
+}
+
+/* About page: keep empty founder-visionary section visible so the band between Accreditation and ASRAM Society shows */
+[data-theme="dark"] .about-asram-page.sectioned-page > section#founder-visionary {
+  min-height: 32px;
+  display: block;
+}
+
+/* About page: make button/link backgrounds visible in dark theme (View Profile, etc.) – override global #222 so they stand out on dark cards */
+[data-theme="dark"] .about-asram-page a[class*="bg-"][class*="223F7F"],
+[data-theme="dark"] .about-asram-page a[class*="bg-"][class*="223f7f"],
+[data-theme="dark"] .about-asram-page button[class*="bg-"][class*="223F7F"],
+[data-theme="dark"] .about-asram-page button[class*="bg-"][class*="223f7f"] {
+  background-color: #2d4a9e !important;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff !important;
+}
+[data-theme="dark"] .about-asram-page a[class*="bg-"][class*="223F7F"]:hover,
+[data-theme="dark"] .about-asram-page a[class*="bg-"][class*="223f7f"]:hover,
+[data-theme="dark"] .about-asram-page button[class*="bg-"][class*="223F7F"]:hover,
+[data-theme="dark"] .about-asram-page button[class*="bg-"][class*="223f7f"]:hover {
+  background-color: #3b5bb5 !important;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+[data-theme="dark"] .about-asram-page a[class*="bg-"][class*="223F7F"] svg,
+[data-theme="dark"] .about-asram-page a[class*="bg-"][class*="223f7f"] svg,
+[data-theme="dark"] .about-asram-page button[class*="bg-"][class*="223F7F"] svg,
+[data-theme="dark"] .about-asram-page button[class*="bg-"][class*="223f7f"] svg {
+  stroke: #fff !important;
+  color: #fff !important;
+}
+
+/* AsramPage (.asram-content-wrapper): visible button/link backgrounds in dark theme */
+[data-theme="dark"] .asram-content-wrapper a[class*="bg-"][class*="223F7F"],
+[data-theme="dark"] .asram-content-wrapper a[class*="bg-"][class*="223f7f"],
+[data-theme="dark"] .asram-content-wrapper button[class*="bg-"][class*="223F7F"],
+[data-theme="dark"] .asram-content-wrapper button[class*="bg-"][class*="223f7f"],
+[data-theme="dark"] .asram-content-wrapper button[class*="191919"],
+[data-theme="dark"] .asram-content-wrapper button.bg-\[\#191919\] {
+  background-color: #2d4a9e !important;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff !important;
+}
+[data-theme="dark"] .asram-content-wrapper a[class*="bg-"][class*="223F7F"]:hover,
+[data-theme="dark"] .asram-content-wrapper a[class*="bg-"][class*="223f7f"]:hover,
+[data-theme="dark"] .asram-content-wrapper button[class*="bg-"][class*="223F7F"]:hover,
+[data-theme="dark"] .asram-content-wrapper button[class*="bg-"][class*="223f7f"]:hover,
+[data-theme="dark"] .asram-content-wrapper button[class*="191919"]:hover,
+[data-theme="dark"] .asram-content-wrapper button.bg-\[\#191919\]:hover {
+  background-color: #3b5bb5 !important;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+[data-theme="dark"] .asram-content-wrapper a[class*="bg-"][class*="223F7F"] span,
+[data-theme="dark"] .asram-content-wrapper a[class*="bg-"][class*="223f7f"] span,
+[data-theme="dark"] .asram-content-wrapper button[class*="bg-"][class*="223F7F"] span,
+[data-theme="dark"] .asram-content-wrapper button[class*="bg-"][class*="223f7f"] span {
+  color: #fff !important;
+}
+
+/* Institution cards (Visit Medical/Nursing/Allied College): visible button background in dark theme */
+[data-theme="dark"] .institution-card-cta {
+  background-color: #2d4a9e !important;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff !important;
+}
+[data-theme="dark"] .institution-card-cta:hover {
+  background-color: #3b5bb5 !important;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+[data-theme="dark"] .institution-card-cta .institution-card-cta-text {
+  color: #fff !important;
+}
+[data-theme="dark"] .institution-card-cta svg,
+[data-theme="dark"] .institution-card-cta path {
+  stroke: #fff !important;
+  color: #fff !important;
+}
+
+/* Cancer Care page uses divs for top-level blocks */
+[data-theme="dark"] .cancercare-content-wrapper.sectioned-page > div:nth-child(odd) {
+  background-color: #111 !important;
+}
+[data-theme="dark"] .cancercare-content-wrapper.sectioned-page > div:nth-child(even) {
+  background-color: #1a1a1a !important;
+}
+
+/* Home hero image slider title remains static (no banner animation) */
+
+/* Hero banners (setHero): keep original look in dark theme – no background/color overrides */
+[data-theme="dark"] .asram-hero-banner {
+  background-color: transparent !important;
+}
+[data-theme="dark"] .asram-hero-banner [style*="linear-gradient"],
+[data-theme="dark"] .asram-hero-banner [style*="255, 255, 255"] {
+  background: revert !important;
+  background-color: unset !important;
+  border-color: unset !important;
+  color: unset !important;
+}
+
+/* ========== Auth / Sign-in pages: full dark theme ========== */
+[data-theme="dark"] .auth-page {
+  background-color: #111 !important;
+  background-image: none !important;
+}
+[data-theme="dark"] .auth-page .auth-page-title,
+[data-theme="dark"] .auth-page h3.auth-page-title,
+[data-theme="dark"] .auth-page h3 {
+  color: #fff !important;
+}
+[data-theme="dark"] .auth-page .auth-page-subtitle,
+[data-theme="dark"] .auth-page h3 + p,
+[data-theme="dark"] .auth-page p[class*="4A5565"] {
+  color: #b8b8b8 !important;
+}
+[data-theme="dark"] .auth-page [class*="191919"] {
+  color: #e0e0e0 !important;
+}
+[data-theme="dark"] .auth-page [class*="191919BF"] {
+  color: #b0b0b0 !important;
+}
+
+/* Portal card selected state: visible in dark theme */
+[data-theme="dark"] .auth-page .portal-card-selected {
+  background-color: rgba(34, 63, 127, 0.35) !important;
+  border-color: #223F7F !important;
+  border-width: 2px !important;
+}
+[data-theme="dark"] .auth-page .portal-card-selected h5 {
+  color: #7eb3ff !important;
+}
+[data-theme="dark"] .auth-page .portal-card-selected .portal-card-icon {
+  background-color: #223F7F !important;
+  color: #fff !important;
+}
+[data-theme="dark"] .auth-page .portal-card-selected .portal-card-icon svg {
+  stroke: #fff !important;
+  color: #fff !important;
+}
+[data-theme="dark"] .auth-page .portal-card-selected .portal-card-radio {
+  border-color: #223F7F !important;
+  background-color: #223F7F !important;
+}
+[data-theme="dark"] .auth-page .portal-card-selected .portal-card-radio .rounded-full {
+  background-color: #fff !important;
+  opacity: 1 !important;
+}
+
+/* Signup page: portal cards (auth-portal-card) in dark theme */
+[data-theme="dark"] .auth-page .auth-portal-card {
+  background-color: #222 !important;
+  border-color: #444 !important;
+}
+[data-theme="dark"] .auth-page .auth-portal-card:hover {
+  border-color: rgba(34, 63, 127, 0.6) !important;
+}
+[data-theme="dark"] .auth-page .auth-portal-card h5 {
+  color: #e0e0e0 !important;
+}
+[data-theme="dark"] .auth-page .auth-portal-card p {
+  color: #b0b0b0 !important;
+}
+[data-theme="dark"] .auth-page .auth-portal-card:not(.auth-portal-card--selected) .auth-portal-card-icon {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: #e0e0e0 !important;
+}
+[data-theme="dark"] .auth-page .auth-portal-card:not(.auth-portal-card--selected) .auth-portal-card-icon svg {
+  stroke: #e0e0e0 !important;
+  color: #e0e0e0 !important;
+}
+[data-theme="dark"] .auth-page .auth-portal-card--selected {
+  background-color: rgba(34, 63, 127, 0.35) !important;
+  border-color: #223F7F !important;
+  border-width: 2px !important;
+}
+[data-theme="dark"] .auth-page .auth-portal-card--selected h5 {
+  color: #7eb3ff !important;
+}
+[data-theme="dark"] .auth-page .auth-portal-card--selected .auth-portal-card-icon {
+  background-color: #223F7F !important;
+  color: #fff !important;
+}
+[data-theme="dark"] .auth-page .auth-portal-card--selected .auth-portal-card-icon svg {
+  stroke: #fff !important;
+  color: #fff !important;
+}
+[data-theme="dark"] .auth-page .auth-portal-card:not(.auth-portal-card--selected) .ml-4 .rounded-full {
+  border-color: #555 !important;
+}
+[data-theme="dark"] .auth-page .auth-portal-card--selected .ml-4 .rounded-full {
+  border-color: #223F7F !important;
+}
+[data-theme="dark"] .auth-page .auth-portal-card--selected .rounded-full .bg-\[\#223F7F\] {
+  background-color: #223F7F !important;
+}
+
+/* Signup/Login: Need Help? box */
+[data-theme="dark"] .auth-page-help-box {
+  background-color: #1a1a1a !important;
+  border-color: #333 !important;
+}
+[data-theme="dark"] .auth-page-help-box h5 {
+  color: #e0e0e0 !important;
+}
+[data-theme="dark"] .auth-page-help-box p,
+[data-theme="dark"] .auth-page-help-box .space-y-2 {
+  color: #b8b8b8 !important;
+}
+
+/* Auth form: "Have Account?" / gray text and divider "Or" */
+[data-theme="dark"] .auth-form-panel [class*="565E6C"],
+[data-theme="dark"] .auth-form-panel .text-gray-500 {
+  color: #b8b8b8 !important;
+}
+[data-theme="dark"] .auth-form-panel .text-center p {
+  color: #b8b8b8 !important;
+}
+[data-theme="dark"] .auth-form-panel .cursor-pointer.opacity-75 {
+  color: #e0e0e0 !important;
+  opacity: 0.9 !important;
+}
+[data-theme="dark"] .auth-form-panel .cursor-pointer.opacity-75 svg {
+  color: #e0e0e0 !important;
+  stroke: #e0e0e0 !important;
+}
+
+[data-theme="dark"] .auth-page .auth-form-panel {
+  background-color: #1a1a1a !important;
+  border-color: #333 !important;
+  color: #fff !important;
+}
+[data-theme="dark"] .auth-form-panel h5,
+[data-theme="dark"] .auth-form-panel label,
+[data-theme="dark"] .auth-form-panel p,
+[data-theme="dark"] .auth-form-panel span:not(a span) {
+  color: #e0e0e0 !important;
+}
+[data-theme="dark"] .auth-form-panel a {
+  color: #7eb3ff !important;
+}
+[data-theme="dark"] .auth-form-panel a:hover {
+  color: #9ec5ff !important;
+}
+[data-theme="dark"] .auth-form-panel .focus-within\:border-\[\#223F7F\]:focus-within,
+[data-theme="dark"] .auth-form-panel [class*="DEE2E6"],
+[data-theme="dark"] .auth-form-panel [class*="07070733"] {
+  border-color: #444 !important;
+  background-color: #222 !important;
+}
+[data-theme="dark"] .auth-form-panel input[type="text"],
+[data-theme="dark"] .auth-form-panel input[type="email"],
+[data-theme="dark"] .auth-form-panel input[type="password"] {
+  background-color: transparent !important;
+  color: #fff !important;
+}
+[data-theme="dark"] .auth-form-panel input::placeholder {
+  color: #888 !important;
+}
+[data-theme="dark"] .auth-form-panel [class*="9095A1"],
+[data-theme="dark"] .auth-form-panel .text-\[\#9095A1\] {
+  color: #aaa !important;
+}
+[data-theme="dark"] .auth-form-panel svg {
+  color: #aaa !important;
+  stroke: #aaa !important;
+}
+[data-theme="dark"] .auth-form-panel input[type="checkbox"] {
+  accent-color: #223F7F;
+  border-color: #555 !important;
+}
+[data-theme="dark"] .auth-form-panel .auth-primary-btn {
+  background-color: #223F7F !important;
+  color: #fff !important;
+  border: none !important;
+}
+[data-theme="dark"] .auth-form-panel .auth-primary-btn:hover {
+  background-color: #1a2f5f !important;
+  color: #fff !important;
+}
+[data-theme="dark"] .auth-form-panel .auth-sso-btn {
+  background-color: #252525 !important;
+  border-color: #444 !important;
+  color: #fff !important;
+}
+[data-theme="dark"] .auth-form-panel .auth-sso-btn:hover {
+  background-color: #333 !important;
+  color: #fff !important;
+}
+[data-theme="dark"] .auth-form-panel .border-t.border-gray-200 {
+  border-color: #333 !important;
+}
+[data-theme="dark"] .auth-form-panel .border-t.border-gray-100 {
+  border-color: #333 !important;
+}
+[data-theme="dark"] .auth-form-panel span.bg-white {
+  background-color: #1a1a1a !important;
+  color: #aaa !important;
+}
+
+/* NMC / UGC / NAAC Corner list tables: all rows dark, white text (no alternating white) */
+[data-theme="dark"] .corner-list-table,
+[data-theme="dark"] .corner-list-table tbody,
+[data-theme="dark"] .corner-list-table tr,
+[data-theme="dark"] .corner-list-table td,
+[data-theme="dark"] .corner-list-table th {
+  background-color: #111 !important;
+  border-color: #333 !important;
+  color: #fff !important;
+}
+[data-theme="dark"] .corner-list-table tr:hover {
+  background-color: #222 !important;
+}
+/* Muted text: ensure readable in dark theme (was same/low contrast on light bg) */
+[data-theme="dark"] .text-\[\#191919BF\],
+[data-theme="dark"] [class*="text-[#191919\]"],
+[data-theme="dark"] .text-gray-500,
+[data-theme="dark"] .text-gray-600,
+[data-theme="dark"] .text-gray-400,
+[data-theme="dark"] .text-gray-700,
+[data-theme="dark"] .text-\[\#364153\],
+[data-theme="dark"] .text-\[\#1D2939\],
+[data-theme="dark"] .text-\[\#4A5565\] {
+  color: #ccc !important;
+}
+/* CTA buttons (Visit Department, View Profile, etc.): visible background in dark theme on all header-related pages */
+[data-theme="dark"] a[class*="bg-"][class*="223F7F"],
+[data-theme="dark"] a[class*="bg-"][class*="223f7f"],
+[data-theme="dark"] button[class*="bg-"][class*="223F7F"],
+[data-theme="dark"] button[class*="bg-"][class*="223f7f"],
+[data-theme="dark"] span[class*="bg-"][class*="223F7F"],
+[data-theme="dark"] span[class*="bg-"][class*="223f7f"] {
+  background-color: #2d4a9e !important;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff !important;
+}
+[data-theme="dark"] a[class*="bg-"][class*="223F7F"]:hover,
+[data-theme="dark"] a[class*="bg-"][class*="223f7f"]:hover,
+[data-theme="dark"] button[class*="bg-"][class*="223F7F"]:hover,
+[data-theme="dark"] button[class*="bg-"][class*="223f7f"]:hover,
+[data-theme="dark"] span[class*="bg-"][class*="223F7F"]:hover,
+[data-theme="dark"] span[class*="bg-"][class*="223f7f"]:hover {
+  background-color: #3b5bb5 !important;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+/* Hero CTA on ASRAM page: in dark theme use dark bg, not theme blue (override global CTA) */
+[data-theme="dark"] .asram-hero-banner button.asram-hero-cta {
+  background-color: #191919 !important;
+  color: #fff !important;
+  border: none !important;
+}
+[data-theme="dark"] .asram-hero-banner button.asram-hero-cta:hover {
+  background-color: #27272a !important;
+  color: #fff !important;
+}
+[data-theme="dark"] a[class*="bg-"][class*="223F7F"] span,
+[data-theme="dark"] a[class*="bg-"][class*="223f7f"] span,
+[data-theme="dark"] button[class*="bg-"][class*="223F7F"] span,
+[data-theme="dark"] button[class*="bg-"][class*="223f7f"] span,
+[data-theme="dark"] span[class*="bg-"][class*="223F7F"] span,
+[data-theme="dark"] span[class*="bg-"][class*="223f7f"] span,
+[data-theme="dark"] .department-card,
+[data-theme="dark"] .department-card *,
+[data-theme="dark"] .department-card h3 {
+  color: #fff !important;
+}
+[data-theme="dark"] .department-card a[class*="bg-"][class*="223F7F"],
+[data-theme="dark"] .department-card a[class*="bg-"][class*="223f7f"],
+[data-theme="dark"] .department-card button[class*="bg-"][class*="223F7F"],
+[data-theme="dark"] .department-card button[class*="bg-"][class*="223f7f"],
+[data-theme="dark"] .department-card span[class*="bg-"][class*="223F7F"],
+[data-theme="dark"] .department-card span[class*="bg-"][class*="223f7f"] {
+  background-color: #2d4a9e !important;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff !important;
+}
+[data-theme="dark"] .department-card a[class*="bg-"][class*="223F7F"]:hover,
+[data-theme="dark"] .department-card a[class*="bg-"][class*="223f7f"]:hover,
+[data-theme="dark"] .department-card button[class*="bg-"][class*="223F7F"]:hover,
+[data-theme="dark"] .department-card button[class*="bg-"][class*="223f7f"]:hover,
+[data-theme="dark"] .department-card span[class*="bg-"][class*="223F7F"]:hover,
+[data-theme="dark"] .department-card span[class*="bg-"][class*="223f7f"]:hover {
+  background-color: #3b5bb5 !important;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+[data-theme="dark"] .department-card a[class*="bg-"][class*="223F7F"] span,
+[data-theme="dark"] .department-card a[class*="bg-"][class*="223f7f"] span,
+[data-theme="dark"] .department-card span[class*="bg-"][class*="223F7F"] span,
+[data-theme="dark"] .department-card span[class*="bg-"][class*="223f7f"] span {
+  color: #fff !important;
+}
+[data-theme="dark"] a[class*="bg-"][class*="223F7F"] svg,
+[data-theme="dark"] a[class*="bg-"][class*="223f7f"] svg,
+[data-theme="dark"] button[class*="bg-"][class*="223F7F"] svg,
+[data-theme="dark"] button[class*="bg-"][class*="223f7f"] svg,
+[data-theme="dark"] span[class*="bg-"][class*="223F7F"] svg,
+[data-theme="dark"] span[class*="bg-"][class*="223f7f"] svg {
+  color: #fff !important;
+  stroke: #fff !important;
+  fill: #fff !important;
+}
+[data-theme="dark"] .department-card a[class*="bg-"][class*="223F7F"] svg,
+[data-theme="dark"] .department-card a[class*="bg-"][class*="223f7f"] svg,
+[data-theme="dark"] .department-card span[class*="bg-"][class*="223F7F"] svg,
+[data-theme="dark"] .department-card span[class*="bg-"][class*="223f7f"] svg {
+  color: #fff !important;
+  stroke: #fff !important;
+  fill: #fff !important;
+}
+
+/* Scroll-to-top button: theme colors in dark theme */
+[data-theme="dark"] .scroll-to-top-btn {
+  --scroll-progress-color: #223F7F !important;
+  --scroll-rest-color: rgba(34, 63, 127, 0.25) !important;
+  border: 1px solid rgba(34, 63, 127, 0.4) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5) !important;
+}
+[data-theme="dark"] .scroll-to-top-btn .scroll-to-top-arrow path,
+[data-theme="dark"] .scroll-to-top-btn .scroll-to-top-arrow {
+  stroke: #22c55e !important;
+}
+[data-theme="dark"] .scroll-to-top-btn:hover {
+  border-color: rgba(34, 63, 127, 0.6) !important;
+  box-shadow: 0 4px 16px rgba(34, 63, 127, 0.2) !important;
+}
+
+/* ========== Top bar: font size zoom trigger + popover in dark theme ========== */
+/* Accessibility icon: same as other top bar icons — no circle/background; override global dark icon rule (higher specificity) */
+[data-theme="dark"] .asram-top-bar-left button.font-size-zoom-trigger.font-size-zoom-trigger.font-size-zoom-trigger.font-size-zoom-trigger {
+  background-color: transparent !important;
+  background-image: none !important;
+  background: none !important;
+  border: none !important;
+  border-width: 0 !important;
+  box-shadow: none !important;
+  color: #fff !important;
+}
+[data-theme="dark"] .asram-top-bar-left button.font-size-zoom-trigger.font-size-zoom-trigger.font-size-zoom-trigger.font-size-zoom-trigger:hover {
+  background-color: transparent !important;
+  background: none !important;
+  border: none !important;
+  color: #fff !important;
+}
+[data-theme="dark"] .font-size-zoom-trigger .font-size-zoom-trigger-icon,
+[data-theme="dark"] .font-size-zoom-trigger svg.font-size-zoom-trigger-icon {
+  stroke: #fff !important;
+  color: #fff !important;
+  fill: none !important;
+}
+
+/* Font size / zoom popover: dark theme */
+[data-theme="dark"] .zoom-popover {
+  background-color: #1e1e1e !important;
+  border-color: #444 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+[data-theme="dark"] .zoom-popover-label {
+  color: #e5e5e5 !important;
+}
+[data-theme="dark"] .zoom-popover-minus,
+[data-theme="dark"] .zoom-popover-plus {
+  color: #e5e5e5 !important;
+  background-color: transparent !important;
+}
+[data-theme="dark"] .zoom-popover-minus:hover:not(:disabled),
+[data-theme="dark"] .zoom-popover-plus:hover:not(:disabled) {
+  background-color: #333 !important;
+  color: #fff !important;
+}
+[data-theme="dark"] .zoom-popover-divider {
+  background-color: #555 !important;
+}
+[data-theme="dark"] .zoom-popover-reset {
+  color: #7ba3f7 !important;
+  border-color: #5a8ae6 !important;
+  background-color: transparent !important;
+}
+[data-theme="dark"] .zoom-popover-reset:hover:not(:disabled) {
+  background-color: rgba(90, 138, 230, 0.2) !important;
+  color: #9bb8f8 !important;
+}
+
+/* Language dropdown: dark theme */
+[data-theme="dark"] .language-dropdown-panel {
+  background-color: #1e1e1e !important;
+  border-color: #444 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+[data-theme="dark"] .language-dropdown-panel .language-dropdown-options {
+  background-color: #1e1e1e !important;
+}
+[data-theme="dark"] .language-dropdown-panel .language-dropdown-options button {
+  color: #e5e5e5 !important;
+  border-color: #333 !important;
+  border-bottom-color: #333 !important;
+}
+[data-theme="dark"] .language-dropdown-panel .language-dropdown-options button:hover {
+  background-color: #333 !important;
+  color: #fff !important;
+}
+[data-theme="dark"] .language-dropdown-panel .language-dropdown-options button.font-bold {
+  background-color: #2a2a2a !important;
+  color: #fff !important;
+}
+[data-theme="dark"] .language-dropdown-panel .language-dropdown-arrow {
+  background-color: #1e1e1e !important;
+  border-color: #444 !important;
+}
